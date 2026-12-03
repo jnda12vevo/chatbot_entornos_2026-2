@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleverbot - Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+    </div>
+
+    <div class="main-wrapper">
+        <!-- Logo clásico estilo 2012 -->
+        <header class="logo-container">
+            <h1 class="logo">
+                <span class="logo-clever">clever</span><span class="logo-bot">bot</span>
+            </h1>
+            <p class="subtitle">talk to me...</p>
+        </header>
+
+        <!-- Área principal de conversación -->
+        <main class="chat-area">
+            <!-- Historial desplegable (oculto por defecto como en 2012) -->
+            <div id="history-box" class="history-box hidden">
+                <div class="history-header">
+                    <span>thoughts so far</span>
+                    <button type="button" id="close-history" class="close-btn">[x]</button>
+                </div>
+                <div id="history-log" class="history-log">
+                    <!-- Aquí se acumularán los mensajes -->
+                </div>
+            </div>
+
+            <!-- Respuesta actual del bot (protagonista de la pantalla) -->
+            <div class="bot-response-container">
+                <span id="bot-output" class="bot-output">Hola. ¿De qué quieres hablar hoy?</span>
+            </div>
+
+            <!-- Formulario de entrada -->
+            <form id="chat-form" class="input-form" autocomplete="off">
+                <input 
+                    type="text" 
+                    id="user-input" 
+                    name="stimulus" 
+                    class="chat-input" 
+                    autofocus 
+                    required
+                >
+                
+                <div class="button-group">
+                    <button type="submit" id="btn-think" class="classic-btn">piensalo</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p class="disclaimer">Please note that this bot learns from people - things it says may seem inappropriate.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
