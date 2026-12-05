@@ -23,10 +23,13 @@
         <!-- Área principal de conversación -->
         <main class="chat-area">
             <!-- Historial desplegable (oculto por defecto como en 2012) -->
-            <div id="history-box" class="history-box hidden">
+            <button type="button" id="open-history" class="classic-btn history-toggle" aria-controls="history-box" aria-expanded="false" hidden>
+                Abrir historial de mensajes
+            </button>
+            <div id="history-box" class="history-box hidden" aria-hidden="true">
                 <div class="history-header">
                     <span>thoughts so far</span>
-                    <button type="button" id="close-history" class="close-btn">[x]</button>
+                    <button type="button" id="close-history" class="close-btn" aria-label="Cerrar historial">[x]</button>
                 </div>
                 <div id="history-log" class="history-log">
                     <!-- Aquí se acumularán los mensajes -->

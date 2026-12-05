@@ -3,6 +3,7 @@ const userInput = document.getElementById("user-input");
 const botOutput = document.getElementById("bot-output");
 const historyBox = document.getElementById("history-box");
 const historyLog = document.getElementById("history-log");
+const openHistory = document.getElementById("open-history");
 const closeHistory = document.getElementById("close-history");
 const thinkButton = document.getElementById("btn-think");
 
@@ -40,13 +41,16 @@ chatForm.addEventListener("submit", async (event) => {
         }
 
         botOutput.textContent = String(answer);
-        historyBox.classList.remove("hidden");
+        const isFirstMessage = historyLog.childElementCount === 0;
         historyLog.insertAdjacentHTML(
             "beforeend",
             `<div class="log-user"><strong>Tú:</strong> ${escapeHtml(prompt)}</div>
              <div class="log-bot"><strong>Bot:</strong> ${escapeHtml(String(answer))}</div>`
         );
         historyLog.scrollTop = historyLog.scrollHeight;
+        if (isFirstMessage) {
+            setHistoryOpen(true);
+        }
     } catch (error) {
         botOutput.textContent = "No pude obtener una respuesta.";
         console.error(error);
@@ -59,8 +63,19 @@ chatForm.addEventListener("submit", async (event) => {
 });
 
 closeHistory.addEventListener("click", () => {
-    historyBox.classList.add("hidden");
+    setHistoryOpen(false);
 });
+
+openHistory.addEventListener("click", () => {
+    setHistoryOpen(true);
+});
+
+function setHistoryOpen(isOpen) {
+    historyBox.classList.toggle("hidden", !isOpen);
+    historyBox.setAttribute("aria-hidden", String(!isOpen));
+    openHistory.hidden = isOpen;
+    openHistory.setAttribute("aria-expanded", String(isOpen));
+}
 
 function escapeHtml(text) {
     const element = document.createElement("div");
