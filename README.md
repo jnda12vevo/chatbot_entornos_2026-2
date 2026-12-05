@@ -4,10 +4,7 @@
 
 Instala dependencias e inicia la aplicación:
 
-```bash
-pip install -r requirements.txt
-uvicorn main:app --reload
-```
+
 
 Abre <http://localhost:8000>. Si no se configura PostgreSQL, la aplicación usa
 `chat_history.db` como almacenamiento SQLite local.
