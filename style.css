@@ -84,6 +84,79 @@ body {
     align-items: center;
 }
 
+.hidden,
+[hidden] {
+    display: none !important;
+}
+
+.auth-panel,
+.chat-panel {
+    width: 100%;
+    max-width: 540px;
+}
+
+.auth-panel {
+    max-width: 360px;
+}
+
+.auth-tabs,
+.account-bar,
+.conversation-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.auth-form button {
+    align-self: center;
+}
+
+.status-message {
+    min-height: 18px;
+    margin-top: 12px;
+    color: #a12622;
+    text-align: center;
+}
+
+.account-bar {
+    justify-content: space-between;
+}
+
+.conversation-controls {
+    justify-content: flex-start;
+}
+
+.conversation-controls select {
+    max-width: 100%;
+    padding: 6px;
+    border: 1px solid #bbbbbb;
+    background: #ffffff;
+    color: #444444;
+}
+
+.conversation-controls span {
+    color: #888888;
+    font-size: 11px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
 /* Caja de historial ("thoughts so far") */
 .history-box {
     width: 100%;

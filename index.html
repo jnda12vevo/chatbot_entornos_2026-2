@@ -20,8 +20,45 @@
             <p class="subtitle">talk to me...</p>
         </header>
 
+        <section id="auth-panel" class="auth-panel">
+            <div class="auth-tabs">
+                <button type="button" id="show-login" class="classic-btn">Iniciar sesión</button>
+                <button type="button" id="show-register" class="classic-btn">Registrarse</button>
+            </div>
+            <form id="login-form" class="auth-form">
+                <label for="login-username">Usuario</label>
+                <input id="login-username" name="username" class="chat-input" minlength="3" maxlength="32" autocomplete="username" required>
+                <label for="login-password">Contraseña</label>
+                <input id="login-password" name="password" class="chat-input" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+                <button type="submit" class="classic-btn">Entrar</button>
+            </form>
+            <form id="register-form" class="auth-form hidden">
+                <label for="register-username">Usuario (3–32 letras, números o _)</label>
+                <input id="register-username" name="username" class="chat-input" pattern="[A-Za-z0-9_]+" minlength="3" maxlength="32" autocomplete="username" required>
+                <label for="register-password">Contraseña (mínimo 8 caracteres)</label>
+                <input id="register-password" name="password" class="chat-input" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+                <button type="submit" class="classic-btn">Crear cuenta</button>
+            </form>
+            <p id="auth-message" class="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="chat-panel" class="chat-panel" hidden>
+            <div class="account-bar">
+                <span>Conectado como <strong id="current-username"></strong></span>
+                <button type="button" id="logout-button" class="classic-btn">Cerrar sesión</button>
+            </div>
+            <div class="conversation-controls">
+                <button type="button" id="new-conversation" class="classic-btn">Nueva conversación</button>
+                <label class="visually-hidden" for="conversation-list">Conversaciones guardadas</label>
+                <select id="conversation-list" aria-label="Conversaciones guardadas">
+                    <option value="">Nueva conversación</option>
+                </select>
+                <span>Se conservan hasta 5 conversaciones.</span>
+            </div>
+            <p id="chat-status" class="status-message" role="status" aria-live="polite"></p>
+
         <!-- Área principal de conversación -->
-        <main class="chat-area">
+        <main id="chat-area" class="chat-area">
             <!-- Historial desplegable (oculto por defecto como en 2012) -->
             <button type="button" id="open-history" class="classic-btn history-toggle" aria-controls="history-box" aria-expanded="false" hidden>
                 Abrir historial de mensajes
@@ -57,6 +94,7 @@
                 </div>
             </form>
         </main>
+        </section>
     </div>
 
     <footer class="footer">
