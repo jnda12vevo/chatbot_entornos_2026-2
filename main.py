@@ -9,11 +9,13 @@ from typing import Iterator
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
+from dotenv import load_dotenv
 from google import genai
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 logger = logging.getLogger(__name__)
 MAX_CONVERSATIONS = 5
 SESSION_DURATION = timedelta(days=7)

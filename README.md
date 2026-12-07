@@ -6,8 +6,13 @@ Instala dependencias e inicia la aplicación:
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env
 uvicorn main:app --reload
 ```
+
+Agrega tu clave de Gemini en `GEMINI_API_KEY` dentro de `.env`. Ese archivo está
+excluido de Git; no subas la clave a GitHub. `.env.example` solo contiene un
+marcador de posición y sí se puede incluir en commits.
 
 Abre <http://localhost:8000>. Si no se configura PostgreSQL, la aplicación usa
 `chat_history.db` como almacenamiento SQLite local.
